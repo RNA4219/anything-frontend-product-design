@@ -2,7 +2,7 @@
 
 Webプロダクトを、利用者が用事を終えるところまで設計・検証するためのスキルです。たとえば予約変更なら、対象の予約を見つけ、新しい日時を選び、ページを開き直しても変更後の日時を確認できるところまでを扱います。クリック数、要素間の余白、画面内の情報密度を測り、どこを直すか判断します。
 
-[スキルを読む](SKILL.md) · [製品評価チェックリスト](references/product-checklist.md) · [動く作例『水葬線』を開く](https://rna4219.github.io/anything-frontend-product-design/)
+[スキルを読む](SKILL.md) · [製品評価チェックリスト](references/product-checklist.md) · [動く作例『水葬線』を開く](https://rna4219.github.io/anything-frontend-product-design/) · [非公式改修試作『源内AI』を開く](https://rna4219.github.io/anything-frontend-product-design/gennai-ai-demo/)
 
 ## 自分のプロダクトで使う
 
@@ -32,6 +32,34 @@ Webプロダクトを、利用者が用事を終えるところまで設計・�
 『夜光埠頭』は、架空の汐待港にある三つの会場を歩いて巡る写真祭のLPです。気になる写真の下で会場名と開催時間を確認できます。「展示について」を開くと作品の紹介が続き、「この会場への行き方」から徒歩案内に移れます。
 
 [![青い港と赤い灯台を背景にした『夜光埠頭』の表紙と、漁網・旧魚市場・最終便を写した三つの展示。](docs/yako-futo/preview.webp)](https://rna4219.github.io/anything-frontend-product-design/yako-futo/)
+
+## 既存LPの改修試作例（非公式デモ）『源内AI（全国950自治体版）』
+
+**[非公式デモサイトを開く](https://rna4219.github.io/anything-frontend-product-design/gennai-ai-demo/)** · [HTMLソース](docs/gennai-ai-demo/index.html) · [オリジナルの公式サイト（一般社団法人 日本DX地域創生応援団）](https://digital-supporter.net/genai2/)
+
+一般社団法人 日本DX地域創生応援団が公開・運営されている[「源内AI（全国950自治体版）」公式サイト](https://digital-supporter.net/genai2/)の豊かな取り組みと情報構成に敬意を表し、**別アプローチの意匠と探索UI・アクセシビリティ検証を試した非公式の習作（デモ）**です。
+
+> **ご注意と謝辞**
+> 本作例は [RNA4219](https://github.com/RNA4219) と Gemini 4 Neon High による**非公式のリデザイン習作**であり、一般社団法人 日本DX地域創生応援団・デジタル庁・公式開発者の皆様とは一切関係ありません。既存サイトの評価や優劣を論じるものではなく、実在する情報量の多いLPを題材にスキルの併用効果を確かめる目的で制作しました。実際の利用登録や最新情報・サポートについては、必ず[オリジナルの公式サイト](https://digital-supporter.net/genai2/)をご確認ください。ガバメントAI「源内」を無償OSS公開されているデジタル庁、ならびに自治体版の運営・開発に携わる関係者の皆様に心より御礼申し上げます。
+
+[![深い藍鉄と和紙を基調に、浮世絵の額縁と高札の意匠で再構成した源内AI非公式デモサイトのファーストビュー。](docs/gennai-ai-demo/preview.webp)](https://rna4219.github.io/anything-frontend-product-design/gennai-ai-demo/)
+
+| 確認したこと | Chromeでの実測結果（1280px・390px・320px） |
+| --- | --- |
+| ファーストビュー到達と公式遷移の判別 | 1280×800（主CTA下端 687px）・390×844（同 734px）とも主操作が初期画面内に収まり、外部の公式ページへ遷移する全リンクへ「公式URL」ステッカーを付与。 |
+| 35機能の探索と0件時の復帰 | 縦長化を抑えるため初期状態は折りたたみ、ボタン・カテゴリ選択・検索入力で自動展開。0件検索時はリセット操作を提示し、リセット後に35件復帰と検索欄へのフォーカス維持を確認。 |
+| 狭幅リフロー・操作領域・キーボード | 390px幅で全ボタンのタップ高さを44px以上に確保し、320×568幅でも横スクロールは0px。7人衆タブのroving `tabindex`・`Home`/`End`移動、モバイルメニューの`Escape`復帰まで検証。 |
+
+<details>
+<summary>併用したスキルと試作の記録</summary>
+
+- **[Product Design](SKILL.md):** 35機能の折りたたみ・カテゴリ絞り込み・キーワード検索、0件時からの復帰、1280px / 390px / 320pxの3幅での敵対的QA（固定ヘッダー占有率の抑制、見出し階層の整合、タップ領域44px以上、コントラスト5.70:1以上の確保）を実施しました。
+- **[Art Direction](https://github.com/RNA4219/anything-frontend-art-direction):** 江戸の蘭学・エレキテルと現代デジタルの交差を題材に、和紙の繊維感、勝色藍鉄、落款朱、浮世絵の二重子持罫・四隅飾り、高札（こうさつ）モチーフ、大字漢数字（其ノ壱〜其ノ肆）と `Shippori Mincho` を組み合わせました。
+- **[Motion Atlas](https://github.com/RNA4219/motion-atlas) (MIT):** 非公式デモであることをひと目で伝える警告盤の背景に `lightning` を組み込み、`prefers-reduced-motion` に自動対応させています。
+- **文章推敲（tsuzuri / yomiyasu）:** 要件定義・設計・一文ずつの執筆意図確認と文脈のない読み手による監査を通し、元の事実関係とユーモアを保ったまま、非公式ページと公式サイトの区別が曖昧にならない表現へ整えました。
+- **画像生成（`moss_image`）:** ヒーロー・源内OSS-AI・源内チームAI・標準データバンク図・制作エンブレムの5点を `moss_image` で新規生成し、WebP化して同梱しています。
+
+</details>
 
 ## 実サイトの測定記録を引く
 
