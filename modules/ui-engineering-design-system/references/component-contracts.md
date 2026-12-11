@@ -6,7 +6,9 @@
 
 既存のcustom部品が意味・キー操作・フォーム参加を正しく担うなら再利用できる。要素を替える前に、必要な名前、役割、値、状態、実行ハンドラ、フォーカス担当を記録する。[HTML button](https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element)、[HTML a](https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element)。Art DirectionのG9・I-09〜11の仕様一覧を再利用する。
 
-スタイルを当てる際は、裸の要素セレクタや広すぎる属性セレクタ（`button`、`details`、`nav [aria-current="page"]` など）で装飾を流さず、明示クラスや状態属性でスコープを閉じる。主CTA塗りが補助操作（追加・読込）や破壊的操作（撤回・削除）へ漏れること、本文アコーディオンの枠線がツールバー内の `<details>` メニューへ漏れること、タブのアクティブ枠がパンくずリストの現在地へ漏れることを防ぎ、1つのフォーム・区画内で主操作・補助操作・破壊的操作の視覚階層を分ける。
+スタイルを当てる際は、裸の要素セレクタや広すぎる属性セレクタ（`button`、`details`、`.export-page details`、`nav [aria-current="page"]` など）で装飾を流さず、明示クラスや状態属性でスコープを閉じる。主CTA塗りが補助操作（追加・読込）や破壊的操作（撤回・削除）へ漏れること、本文アコーディオンの枠線が共通ヘッダーのアカウントメニューやツールバー内の `<details>` へ漏れること、タブのアクティブ枠がパンくずリストの現在地へ漏れることを防ぎ、1つのフォーム・区画内で主操作・補助操作・破壊的操作の視覚階層を分ける。
+
+オン／オフの二値設定では、プルダウン（`<select>`）よりも状態と操作が直接対応する `<input type="checkbox" role="switch">`（可視状態テキストの同期、`focus-visible` 輪郭、送信 payload の boolean 互換）を候補にする。また、プレースホルダーや配置から自明な `<label>` や1項目検索の見出しを視覚的に隠す場合は `display: none`・`visibility: hidden` ではなく視覚クリップ（`.visually-hidden` / `clip-path: inset(50%)`）で支援技術への名前付けを維持し、説明文を圧縮・整理した後も入力欄の `aria-describedby` が参照するすべての `id` が DOM 内に残ることを検証する。
 
 ## 2. 利用可否・編集可否・送信値を分ける — C-UI-002
 
