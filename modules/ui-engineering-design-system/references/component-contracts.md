@@ -6,6 +6,8 @@
 
 既存のcustom部品が意味・キー操作・フォーム参加を正しく担うなら再利用できる。要素を替える前に、必要な名前、役割、値、状態、実行ハンドラ、フォーカス担当を記録する。[HTML button](https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element)、[HTML a](https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element)。Art DirectionのG9・I-09〜11の仕様一覧を再利用する。
 
+スタイルを当てる際は、裸の要素セレクタや広すぎる属性セレクタ（`button`、`details`、`nav [aria-current="page"]` など）で装飾を流さず、明示クラスや状態属性でスコープを閉じる。主CTA塗りが補助操作（追加・読込）や破壊的操作（撤回・削除）へ漏れること、本文アコーディオンの枠線がツールバー内の `<details>` メニューへ漏れること、タブのアクティブ枠がパンくずリストの現在地へ漏れることを防ぎ、1つのフォーム・区画内で主操作・補助操作・破壊的操作の視覚階層を分ける。
+
 ## 2. 利用可否・編集可否・送信値を分ける — C-UI-002
 
 | 条件 | 実装の選択肢 | 必ず確認する副作用 |
@@ -15,6 +17,8 @@
 | 編集不可、値を保ちたい | readonly対応のinput/textarea | checkbox等には効かない。name、checkedness等の別条件も送信に関わる |
 
 利用不可理由と解除条件を、ポインターだけの説明へ閉じない。GOV.UKのdisabled回避方針をHTMLの禁止へ拡張しない。native disabledもJavaScriptからの値変更やサーバー権限を防がない。HTML disabledとaria-disabled=falseを矛盾させない。手組みpayloadにFormDataの規則が自動適用されるとは扱わない。
+
+WCAG 1.4.3 では非アクティブなUI部品はコントラスト要件の例外だが、プレビュー確認や同意チェックなど前提条件を満たす前に到達先ラベルを読ませる `:disabled` 主ボタンでは、製品契約としてライト・ダーク両テーマで判読できる文字・背景コントラスト（`4.5:1` 以上目安）を保つ。また、JavaScriptによる段階的機能追加で縦並びのセクション群をタブ切り替えへ昇格させる場合、縦積み用の余白や危険操作区画（`.danger-zone` 等）の上部区切り線は `.tabs:not([hidden]) ~ ...` のようにタブ有効時だけ条件付きで打ち消し、タブ間の開始位置の段差をなくしつつJavaScript無効時の区切り線を維持する。
 
 出典: [HTML disabledとentry list](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#enabling-and-disabling-form-controls:-the-disabled-attribute)、[readonly](https://html.spec.whatwg.org/multipage/input.html#attr-input-readonly)、[ARIA in HTML §4.2](https://www.w3.org/TR/2026/REC-html-aria-20260811/#requirements-for-use-of-aria-attributes-in-place-of-equivalent-html-attributes)、[USWDS Button](https://designsystem.digital.gov/components/button/#accessibility-guidance)、[GOV.UK Button](https://design-system.service.gov.uk/components/button/#disabled-buttons)。Art DirectionのG4・G6・G7を再利用する。
 
